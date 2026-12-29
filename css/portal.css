@@ -39,6 +39,7 @@ body {
   font-family: var(--font-ui);
   font-size: 15px;
   line-height: 1.55;
+  font-variant-numeric: lining-nums;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -119,7 +120,8 @@ img {
   height: 40px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(126, 182, 255, 0.28);
+  clip-path: circle(43%);
+  transform: scale(1.12);
 }
 
 .sidebar-brand span {
@@ -151,9 +153,9 @@ img {
   gap: 0.75rem;
   padding: 0.78rem 0.9rem;
   border-radius: 12px;
-  color: var(--muted);
+  color: #a9b8d8;
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 0.96rem;
   border: 1px solid transparent;
   transition: color 0.2s, background 0.2s, border-color 0.2s;
 }
@@ -164,9 +166,9 @@ img {
 }
 
 .sidebar-nav a.is-active {
-  color: var(--text);
-  background: rgba(59, 130, 246, 0.16);
-  border-color: rgba(126, 182, 255, 0.25);
+  color: #fff;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.28), rgba(59, 130, 246, 0.1));
+  border-color: rgba(126, 182, 255, 0.28);
 }
 
 .nav-ico {
@@ -252,7 +254,8 @@ img {
   border-radius: 12px;
   border: 1px solid var(--line-soft);
   background: rgba(255, 255, 255, 0.03);
-  place-items: center;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
   flex-direction: column;
 }
@@ -266,6 +269,12 @@ img {
 
 .sidebar-backdrop {
   display: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--blue-soft);
+  outline-offset: 3px;
 }
 
 /* —— Main —— */
@@ -328,9 +337,10 @@ img {
 
 .topbar h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.018em;
+  line-height: 1.1;
 }
 
 .status-badge {
@@ -339,11 +349,10 @@ img {
   gap: 0.4rem;
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--blue-soft);
+  margin-left: auto;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #cfe1ff;
   background: rgba(59, 130, 246, 0.14);
   border: 1px solid rgba(126, 182, 255, 0.25);
   white-space: nowrap;
@@ -378,12 +387,11 @@ img {
 
 /* —— Cards / UI bits —— */
 .card {
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius);
-  background:
-    linear-gradient(160deg, rgba(16, 28, 48, 0.9), rgba(8, 14, 28, 0.94));
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
-  padding: 1.35rem 1.4rem;
+  border: 1px solid rgba(148, 180, 255, 0.15);
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(17, 32, 60, 0.9), rgba(7, 14, 29, 0.95));
+  box-shadow: inset 0 1px 0 rgba(200, 220, 255, 0.05);
+  padding: 1.6rem 1.65rem;
 }
 
 .card-head {
@@ -397,14 +405,16 @@ img {
 .card-head h2,
 .card-title {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.7rem;
   font-weight: 600;
+  letter-spacing: -0.014em;
+  line-height: 1.15;
 }
 
 .card-sub {
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-top: 0.25rem;
+  color: #a9b8d8;
+  font-size: 0.96rem;
+  margin-top: 0.3rem;
 }
 
 .grid-2 {
@@ -426,50 +436,83 @@ img {
 }
 
 .stat {
-  padding: 1.15rem 1.2rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--line-soft);
-  background: rgba(3, 7, 18, 0.4);
+  padding: 1.35rem 1.4rem;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 180, 255, 0.15);
+  background: linear-gradient(165deg, rgba(14, 27, 52, 0.7), rgba(6, 12, 25, 0.7));
 }
 
 .stat-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+  color: #a9b8d8;
+  margin-bottom: 0.4rem;
 }
 
 .stat-value {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+  font-size: clamp(1.9rem, 2.8vw, 2.6rem);
   font-weight: 600;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
 .stat-note {
   margin-top: 0.4rem;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   color: var(--muted);
 }
 
 .welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.6rem;
+  padding: 2.25rem 2.25rem 2.35rem;
+  border-color: rgba(126, 182, 255, 0.24);
+  background: linear-gradient(120deg, #0a1836, #0a1c46 60%, #0b2256);
+}
+
+/* The edge of the Fundora globe. */
+.welcome::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 34%;
+  right: -7rem;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 0%, #0f3079, #08142f 48%, #060e20 70%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(190, 217, 255, 0.8),
+    inset 0 16px 50px rgba(91, 155, 255, 0.4),
+    0 -10px 70px rgba(59, 130, 246, 0.45);
+}
+
+.welcome .btn-row {
+  margin-top: 1rem;
+}
+
+.welcome .btn-ghost {
+  border-color: rgba(148, 180, 255, 0.3);
+  background: rgba(8, 18, 42, 0.6);
 }
 
 .welcome h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-size: clamp(2.2rem, 3.8vw, 3.2rem);
   font-weight: 600;
+  letter-spacing: -0.024em;
+  line-height: 1.05;
 }
 
 .welcome p {
-  color: var(--muted);
+  color: #c3cfe8;
   max-width: 46ch;
-  font-size: 1rem;
+  font-size: 1.05rem;
+  text-wrap: balance;
 }
 
 .btn {
@@ -491,13 +534,13 @@ img {
 }
 
 .btn-solid {
-  background: var(--blue);
+  background: linear-gradient(180deg, #2f6cec, #2257d8);
   color: #fff;
-  box-shadow: 0 10px 28px rgba(37, 99, 235, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px -8px rgba(37, 99, 235, 0.6);
 }
 
 .btn-solid:hover {
-  background: #4b8ff7;
+  background: linear-gradient(180deg, #3d79f5, #2a61e4);
 }
 
 .btn-ghost {
@@ -547,8 +590,8 @@ img {
 }
 
 .quick-list span {
-  color: var(--muted);
-  font-size: 0.82rem;
+  color: #a9b8d8;
+  font-size: 0.9rem;
 }
 
 .progress {
@@ -571,6 +614,20 @@ img {
   gap: 1rem;
 }
 
+/* Two plans side by side get equal room. */
+.grid-2:has(> .challenge-card + .challenge-card) {
+  grid-template-columns: 1fr 1fr;
+}
+
+.challenge-top .stat-value {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.challenge-card .challenge-buy-row {
+  margin-top: auto;
+}
+
 .challenge-top {
   display: flex;
   justify-content: space-between;
@@ -579,15 +636,14 @@ img {
 }
 
 .challenge-tag {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--blue-soft);
-  padding: 0.28rem 0.55rem;
+  display: inline-flex;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgba(126, 182, 255, 0.28);
   border-radius: 999px;
-  border: 1px solid rgba(126, 182, 255, 0.25);
-  background: rgba(59, 130, 246, 0.12);
+  background: rgba(59, 130, 246, 0.14);
+  color: #cfe1ff;
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
 .rule-list {
@@ -624,24 +680,35 @@ td {
   text-align: left;
   padding: 0.9rem 0.75rem;
   border-bottom: 1px solid var(--line-soft);
-  font-size: 0.9rem;
+  font-size: 0.96rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 0;
 }
 
 th {
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  font-weight: 700;
+  font-size: 0.88rem;
+  color: #a9b8d8;
+  font-weight: 500;
 }
 
 .pill {
   display: inline-flex;
   padding: 0.22rem 0.55rem;
   border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.pill {
+  text-transform: capitalize;
 }
 
 .pill-ok {
@@ -662,12 +729,10 @@ th {
 
 .field label {
   display: block;
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.4rem;
-  font-weight: 600;
+  font-size: 0.92rem;
+  color: #c5d0e8;
+  margin-bottom: 0.45rem;
+  font-weight: 500;
 }
 
 .field input,
@@ -677,8 +742,9 @@ th {
   min-height: 46px;
   padding: 0.7rem 0.9rem;
   border-radius: 12px;
-  border: 1px solid var(--line-soft);
+  border: 1px solid rgba(148, 180, 255, 0.24);
   background: rgba(3, 7, 18, 0.55);
+  color-scheme: dark;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -775,7 +841,7 @@ th {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: 0.5rem;
+  margin-top: 1.4rem;
 }
 
 .empty {
@@ -858,7 +924,9 @@ th {
 
 .checkout-total strong {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: 2.6rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
   color: var(--text);
 }
 
@@ -917,11 +985,9 @@ th {
 }
 
 .field-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
+  color: #c5d0e8;
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
 .copy-row {
@@ -971,7 +1037,8 @@ th {
     grid-template-columns: 1fr 1fr;
   }
 
-  .grid-2 {
+  .grid-2,
+  .grid-2:has(> .challenge-card + .challenge-card) {
     grid-template-columns: 1fr;
   }
 }
@@ -1717,5 +1784,40 @@ html[data-kyc-device="phone"] #deskHandoff {
   .chip,
   .sidebar-nav a {
     transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.35rem 1.2rem;
+  }
+
+  .welcome {
+    padding: 1.6rem 1.35rem 6.5rem;
+  }
+
+  .welcome::after {
+    top: auto;
+    bottom: -29rem;
+    right: calc(50% - 17rem);
+  }
+
+  .grid-4 {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .stat {
+    padding: 1.1rem 1rem;
+  }
+
+  /* Four short columns fit a phone without scrolling. */
+  #yourChallengesCard table {
+    min-width: 0;
+  }
+
+  #yourChallengesCard th,
+  #yourChallengesCard td {
+    padding-inline: 0 0.5rem;
   }
 }

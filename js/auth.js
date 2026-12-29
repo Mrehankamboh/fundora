@@ -18,11 +18,11 @@
     if (!el) {
       el = document.createElement("p");
       el.className = "auth-error";
-      el.style.cssText =
-        "color:#f87171;font-size:0.88rem;margin:0 0 1rem;padding:0.65rem 0.8rem;border:1px solid rgba(248,113,113,0.35);border-radius:10px;background:rgba(248,113,113,0.08)";
+      el.setAttribute("role", "alert");
       const submit = form.querySelector('button[type="submit"]');
       form.insertBefore(el, submit || null);
     }
+    el.classList.remove("is-ok");
     el.textContent = message;
     el.hidden = false;
   }
@@ -89,7 +89,7 @@
             showFormError(form, data.error || "Registration failed");
             return;
           }
-          location.href = data.redirect || "/portal/index.html";
+          location.href = safeNext() || data.redirect || "/portal/index.html";
         } catch {
           showFormError(form, "Could not reach server. Start with npm run dev.");
         }
@@ -124,6 +124,33 @@
     const next = new URLSearchParams(location.search).get("next") || "";
     if (!next.startsWith("/portal/") || next.startsWith("//") || next.includes("\\")) return "";
     return next;
+  }
+
+  /* A plan picked on the homepage arrives as ?next=/portal/checkout.html?type=…&size=… */
+  function chosenPlan() {
+    const next = safeNext();
+    if (!next.startsWith("/portal/checkout.html?")) return "";
+    const query = new URL(next, location.origin).searchParams;
+    const type = { "1-step": "1-Step", "2-step": "2-Step" }[query.get("type")];
+    const size = Number(query.get("size"));
+    if (!type || ![5000, 10000, 25000, 50000, 100000, 200000].includes(size)) return "";
+    return `${type}, $${size.toLocaleString("en-US")} account`;
+  }
+
+  if ((isRegisterPage || isLoginPage) && safeNext()) {
+    document.querySelectorAll('.switch a[href="login.html"], .switch a[href="register.html"]').forEach((link) => {
+      link.href += "?next=" + encodeURIComponent(safeNext());
+    });
+    const plan = chosenPlan();
+    const sub = document.querySelector(".glass .sub");
+    if (plan && sub) {
+      const note = document.createElement("p");
+      note.className = "chosen-plan";
+      const name = document.createElement("strong");
+      name.textContent = plan;
+      note.append("Your plan: ", name, ". Payment comes next.");
+      sub.after(note);
+    }
   }
 
   if (isForgotPage) {
@@ -180,7 +207,7 @@
           if (data.devResetPath) msg += ` Dev link: ${data.devResetPath}`;
           showFormError(form, msg);
           const err = form.querySelector(".auth-error");
-          if (err) err.style.color = "#7eb6ff";
+          if (err) err.classList.add("is-ok");
         } catch {
           showFormError(form, "Could not reach server. Start with npm run dev.");
         }
@@ -200,9 +227,7 @@
       else glass.prepend(el);
     }
     el.textContent = message;
-    el.style.cssText = isError
-      ? "color:#f87171;font-size:0.88rem;margin:0.75rem 0 0;padding:0.65rem 0.8rem;border:1px solid rgba(248,113,113,0.35);border-radius:10px;background:rgba(248,113,113,0.08)"
-      : "color:#7eb6ff;font-size:0.88rem;margin:0.75rem 0 0;padding:0.65rem 0.8rem;border:1px solid rgba(126,182,255,0.28);border-radius:10px;background:rgba(59,130,246,0.08)";
+    el.classList.toggle("is-ok", !isError);
   }
 
   const params = new URLSearchParams(location.search);

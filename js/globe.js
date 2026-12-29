@@ -31,19 +31,32 @@
 
         const fallback = Number(globeWrap.dataset.size) || 420;
         let size = 0;
-        let phi = 0.4;
+        const opt = (name, value) => {
+          const n = parseFloat(globeWrap.dataset[name]);
+          return Number.isFinite(n) ? n : value;
+        };
+        const cap = opt("cap", 640);
+        const startPhi = opt("phi", 0.4);
+        const theta = opt("theta", 0.18);
+        /* With a sway the globe turns back before it reaches the empty Pacific. */
+        const sway = opt("sway", 0);
+        const glow = opt("glow", 1);
+        let phi = startPhi;
+        let clock = 0;
         let pointer = null;
         let dragOffset = 0;
         let globe = null;
         let resizeTimer = 0;
 
         const measure = () => {
+          globeWrap.style.width = "";
+          globeWrap.style.height = "";
           const parent = globeWrap.parentElement;
           const parentBox = parent ? parent.getBoundingClientRect().width : 0;
           const own = globeWrap.getBoundingClientRect().width;
           const limit = Math.floor(parentBox || window.innerWidth || fallback);
           const raw = own > 48 ? own : limit;
-          return Math.max(160, Math.min(Math.floor(raw), limit, fallback, 640));
+          return Math.max(160, Math.min(Math.floor(raw), limit, fallback, cap));
         };
 
         const fit = (next) => {
@@ -58,7 +71,7 @@
           const next = measure();
           if (next < 48) return;
           fit(next);
-          const dpr = narrow ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+          const dpr = Math.min(window.devicePixelRatio || 1, opt("dpr", narrow ? 1 : 2));
           const buffer = Math.max(1, Math.floor(canvas.clientWidth * dpr));
           if (buffer < 48) return;
 
@@ -71,15 +84,15 @@
               devicePixelRatio: dpr,
               width: buffer,
               height: buffer,
-              phi: 0.4,
-              theta: 0.18,
+              phi: startPhi,
+              theta,
               dark: 1,
               diffuse: 1.35,
               mapSamples: narrow ? 7000 : 16000,
               mapBrightness: 5.4,
               baseColor: [0.49, 0.71, 1],
               markerColor: [0.95, 0.97, 1],
-              glowColor: [0.15, 0.4, 0.95],
+              glowColor: [0.15 * glow, 0.4 * glow, 0.95 * glow],
               markers: [
                 { location: [40.71, -74.01], size: 0.05 },
                 { location: [51.51, -0.13], size: 0.045 },
@@ -88,7 +101,14 @@
                 { location: [1.35, 103.82], size: 0.04 },
               ],
               onRender: (state) => {
-                if (!pointer && !reduceMotion) phi += 0.0028;
+                if (!pointer && !reduceMotion) {
+                  if (sway) {
+                    clock += 0.0016;
+                    phi = startPhi + Math.sin(clock) * sway;
+                  } else {
+                    phi += 0.0028;
+                  }
+                }
                 state.phi = phi + dragOffset;
                 state.width = canvas.width || buffer;
                 state.height = canvas.height || buffer;

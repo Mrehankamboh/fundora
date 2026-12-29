@@ -198,6 +198,20 @@
       });
     });
 
+    /* "From" prices follow the live price list. */
+    fetch("/api/prices", { credentials: "same-origin" })
+      .then((r) => r.json())
+      .then((data) => {
+        document.querySelectorAll("[data-from-price]").forEach((el) => {
+          const fees = ((data && data.prices) || [])
+            .filter((row) => String(row.challengeName).toLowerCase() === el.getAttribute("data-from-price"))
+            .map((row) => Number(row.price))
+            .filter((fee) => fee > 0);
+          if (fees.length) el.textContent = `From ${money(Math.min(...fees))}`;
+        });
+      })
+      .catch(() => {});
+
     try {
       const res = await fetch("/api/challenges", { credentials: "same-origin" });
       const data = await res.json();
