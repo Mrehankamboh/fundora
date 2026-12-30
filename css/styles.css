@@ -3444,37 +3444,38 @@ summary:focus-visible {
   }
 }
 
-/* Laptop only: larger globe, narrower card, right edge stays on screen. */
+/* Laptop: same card-on-the-left-of-the-globe placement as the wide LCD hero. */
 @media (max-width: 1600px) and (min-width: 981px) {
   .hero {
-    --orb: clamp(620px, min(50vw, 78vh), 740px);
-    --hero-edge: calc((100vw - min(100vw, var(--wrap))) / 2 + 1.5rem);
+    --orb: clamp(620px, min(52vw, 80vh), 780px);
   }
 
   .hero-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 22.75rem);
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) 25.5rem;
+    gap: 2.25rem;
+    padding-right: clamp(5.5rem, 11vw, 9.5rem);
+  }
+
+  .hero-inner,
+  .hero-panel {
+    position: static;
   }
 
   .hero-orb {
     left: auto;
-    right: calc(1rem - var(--hero-edge));
-  }
-
-  .hero-orb::before {
-    inset: 6%;
-    background: radial-gradient(circle at 34% 28%, rgba(120, 176, 255, 0.5), rgba(28, 74, 168, 0.3) 48%, rgba(5, 11, 26, 0.12) 76%);
+    right: 1rem;
   }
 }
 
-@media (max-width: 1140px) and (min-width: 981px) {
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 21.75rem);
-    gap: 1.75rem;
+@media (max-width: 1280px) and (min-width: 981px) {
+  .hero {
+    --orb: clamp(540px, min(50vw, 76vh), 680px);
   }
 
-  .hero {
-    --orb: clamp(480px, min(48vw, 68vh), 540px);
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) 23.5rem;
+    gap: 1.5rem;
+    padding-right: clamp(6.5rem, 12vw, 8.5rem);
   }
 }
 
