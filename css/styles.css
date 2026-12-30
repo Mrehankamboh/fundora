@@ -3444,6 +3444,40 @@ summary:focus-visible {
   }
 }
 
+/* Laptop only: larger globe, narrower card, right edge stays on screen. */
+@media (max-width: 1600px) and (min-width: 981px) {
+  .hero {
+    --orb: clamp(620px, min(50vw, 78vh), 740px);
+    --hero-edge: calc((100vw - min(100vw, var(--wrap))) / 2 + 1.5rem);
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22.75rem);
+    gap: 2.5rem;
+  }
+
+  .hero-orb {
+    left: auto;
+    right: calc(1rem - var(--hero-edge));
+  }
+
+  .hero-orb::before {
+    inset: 6%;
+    background: radial-gradient(circle at 34% 28%, rgba(120, 176, 255, 0.5), rgba(28, 74, 168, 0.3) 48%, rgba(5, 11, 26, 0.12) 76%);
+  }
+}
+
+@media (max-width: 1140px) and (min-width: 981px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 21.75rem);
+    gap: 1.75rem;
+  }
+
+  .hero {
+    --orb: clamp(480px, min(48vw, 68vh), 540px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-globe canvas,
   .cta-orb canvas,
