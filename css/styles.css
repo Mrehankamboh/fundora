@@ -2145,20 +2145,203 @@ summary:focus-visible {
   max-width: 32ch;
 }
 
-/* —— Rewards: copy + open ledger —— */
+/* —— Rewards: copy, then one running line of payout cards —— */
 .rewards {
   border-top: 1px solid var(--line-soft);
+  overflow: hidden;
 }
 
-.rewards-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5rem;
-  align-items: center;
+.rewards-intro {
+  padding-bottom: 2.25rem;
+}
+
+.rewards-copy {
+  max-width: 40rem;
 }
 
 .rewards-copy .section-sub {
   margin-bottom: 1.75rem;
+}
+
+.reward-run {
+  position: relative;
+  padding: 0.35rem 0 0.5rem;
+  overflow: hidden;
+}
+
+.reward-run-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.reward-run-row {
+  overflow: hidden;
+  padding-left: max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.5rem));
+  mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent);
+}
+
+.reward-run-track {
+  display: flex;
+  width: max-content;
+  animation: rewardRun 58s linear infinite;
+}
+
+.reward-run-row:hover .reward-run-track {
+  animation-play-state: paused;
+}
+
+.reward-run-group {
+  display: flex;
+  gap: 1rem;
+  padding: 0.35rem 1rem 0.85rem 0;
+}
+
+@keyframes rewardRun {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.reward-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.7rem minmax(0, 1fr);
+  flex: 0 0 356px;
+  width: 356px;
+  min-height: 196px;
+  overflow: hidden;
+  border: 1px solid rgba(186, 210, 255, 0.14);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%),
+    linear-gradient(165deg, #101c34 0%, #0a1324 58%, #08101c 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 22px 40px -28px rgba(0, 4, 16, 0.95);
+}
+
+.reward-card-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.15rem 0.55rem 1.05rem;
+  border-right: 1px solid rgba(148, 180, 255, 0.12);
+  background:
+    linear-gradient(180deg, rgba(59, 130, 246, 0.22), rgba(12, 28, 58, 0.35) 58%, rgba(8, 16, 32, 0.2));
+}
+
+.reward-mark {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid rgba(168, 206, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(8, 18, 38, 0.55);
+  color: #e4efff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.reward-card-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1.1rem 1.15rem 1.05rem 1.15rem;
+  text-align: left;
+}
+
+.reward-paid,
+.reward-pending {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: #6ee7b7;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reward-paid::before,
+.reward-pending::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.reward-paid::before {
+  background: #34d399;
+  box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.14);
+}
+
+.reward-pending {
+  color: #a9ccff;
+}
+
+.reward-pending::before {
+  background: #7eb6ff;
+  box-shadow: 0 0 0 4px rgba(126, 182, 255, 0.14);
+}
+
+.reward-plan {
+  margin: 0;
+  color: #9aadcF;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.reward-amount {
+  margin: 0.55rem 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: 2.85rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  color: #f7faff;
+}
+
+.reward-amount::before {
+  content: "Trader reward";
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #8aa0c6;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.reward-who {
+  margin: 0;
+  color: #e7eefc;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.reward-meta {
+  margin: 0.15rem 0 0;
+  color: #93a4c7;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.rewards-foot {
+  padding-top: 0.85rem;
+}
+
+.rewards-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #a9b8d8;
 }
 
 .check-list {
@@ -2185,66 +2368,6 @@ summary:focus-visible {
   border: solid var(--gold-soft);
   border-width: 0 0 1.75px 1.75px;
   transform: rotate(-45deg);
-}
-
-.rewards-ledger {
-  padding: 1.75rem 2rem;
-  border: 1px solid var(--card-line);
-  border-radius: 20px;
-  background: var(--card);
-  box-shadow: inset 0 1px 0 rgba(200, 220, 255, 0.07), 0 40px 80px -40px rgba(0, 3, 12, 0.9);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.ledger-label {
-  margin-bottom: 1.1rem;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-.ledger-row {
-  display: grid;
-  grid-template-columns: 1.4fr 0.8fr 0.7fr;
-  gap: 1rem;
-  align-items: center;
-  padding: 1rem 0;
-  border-top: 1px solid var(--line-soft);
-  font-size: 0.98rem;
-}
-
-.ledger-row:last-of-type {
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.ledger-row span:nth-child(2) {
-  color: #a9b8d8;
-}
-
-.ledger-row .ok,
-.ledger-row .pending {
-  justify-self: end;
-  padding: 0.22rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.86rem;
-  font-weight: 600;
-}
-
-.ledger-row .ok {
-  background: rgba(52, 211, 153, 0.12);
-  color: var(--ok);
-}
-
-.ledger-row .pending {
-  background: rgba(126, 182, 255, 0.14);
-  color: #a9ccff;
-}
-
-.ledger-note {
-  margin-top: 1.25rem;
-  font-size: 0.9rem;
-  color: #a9b8d8;
 }
 
 /* —— Platforms: stacked name row —— */
@@ -2690,10 +2813,20 @@ summary:focus-visible {
   .nav-cta,
   .nav-cta::after,
   .nav-cta-dot,
-  .nav-toggle span {
+  .nav-toggle span,
+  .reward-run-track {
     transition: none !important;
     animation: none !important;
     transform: none !important;
+  }
+
+  .reward-run-row {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .reward-run-group[aria-hidden="true"] {
+    display: none;
   }
 
   .spot-face::before,
@@ -2706,8 +2839,7 @@ summary:focus-visible {
 @media (max-width: 1200px) {
 
   .faq-intro,
-  .features-layout,
-  .rewards-grid {
+  .features-layout {
     gap: 3rem;
   }
 
@@ -2734,7 +2866,6 @@ summary:focus-visible {
 
 @media (max-width: 980px) {
   .features-layout,
-  .rewards-grid,
   .faq-intro {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -2922,8 +3053,27 @@ summary:focus-visible {
     white-space: nowrap;
   }
 
-  .rewards-ledger {
-    padding: 1.4rem 1.25rem;
+  .rewards-intro {
+    padding-bottom: 1.75rem;
+  }
+
+  .reward-run-row {
+    padding-left: 1.25rem;
+  }
+
+  .reward-card {
+    grid-template-columns: 4.2rem minmax(0, 1fr);
+    flex-basis: min(86vw, 318px);
+    width: min(86vw, 318px);
+    min-height: 188px;
+  }
+
+  .reward-card-main {
+    padding: 1rem 1rem 0.95rem;
+  }
+
+  .reward-amount {
+    font-size: 2.45rem;
   }
 
   .type-cards {
@@ -3041,6 +3191,10 @@ summary:focus-visible {
   .section-inner {
     padding-left: 1rem;
     padding-right: 1rem;
+  }
+
+  .reward-run-row {
+    padding-left: 1rem;
   }
 
   .footer-inner,
@@ -3224,7 +3378,7 @@ summary:focus-visible {
   }
 
   .challenge-board,
-  .rewards-ledger,
+  .reward-run,
   .platform,
   .story {
     scroll-margin-bottom: 5.5rem;
@@ -3295,7 +3449,8 @@ summary:focus-visible {
   .cta-orb canvas,
   .eval-draw,
   .eval-dot,
-  .hero-sheen {
+  .hero-sheen,
+  .reward-run-track {
     transition: none;
     animation: none;
   }
