@@ -550,6 +550,9 @@ button:focus-visible {
 }
 
 .btn-google {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -558,21 +561,52 @@ button:focus-visible {
   min-height: 50px;
   margin-bottom: 0;
   padding: 0 1rem;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 180, 255, 0.28);
-  background: rgba(255, 255, 255, 0.96);
+  border-radius: 999px;
+  border: 1px solid rgba(186, 216, 255, 0.5);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(226, 236, 255, 0.8));
   color: #1f2937;
   font: inherit;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 12px 26px -16px rgba(37, 99, 235, 0.6);
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease), background 0.28s var(--ease);
+}
+
+.btn-google::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 46%;
+  height: 160%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .btn-google:hover {
-  background: #fff;
-  border-color: rgba(66, 133, 244, 0.55);
-  transform: translateY(-1px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(232, 240, 255, 0.9));
+  border-color: rgba(126, 182, 255, 0.78);
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 16px 30px -14px rgba(37, 99, 235, 0.75);
+}
+
+.btn-google:hover::after {
+  opacity: 1;
+  animation: btnShine 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-google:active {
+  transform: translateY(1px) scale(0.97);
 }
 
 .btn-google:disabled {
@@ -605,25 +639,76 @@ button:focus-visible {
 }
 
 .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   min-height: 50px;
-  border: none;
-  border-radius: 12px;
+  border: 1px solid rgba(198, 222, 255, 0.78);
+  border-radius: 999px;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  color: #fff;
-  background: linear-gradient(180deg, #2f6cec, #2257d8);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px -8px rgba(37, 99, 235, 0.6);
+  color: #f7fbff;
+  background: linear-gradient(180deg, rgba(150, 196, 255, 0.5), rgba(37, 99, 235, 0.28) 55%, rgba(18, 52, 140, 0.34));
+  backdrop-filter: blur(18px) saturate(1.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -14px 22px rgba(18, 58, 150, 0.2),
+    0 14px 30px -14px rgba(37, 99, 235, 0.9);
   margin-bottom: 1.15rem;
-  transition: filter 0.2s;
+  transition: transform 0.28s var(--ease), background 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.btn::before {
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 38%, transparent 62%);
+}
+
+.btn::after {
+  top: -30%;
+  left: -60%;
+  width: 46%;
+  height: 160%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
 }
 
 .btn:hover {
-  filter: brightness(1.06);
+  transform: translateY(-3px);
+  border-color: rgba(226, 238, 255, 0.95);
+  background: linear-gradient(180deg, rgba(176, 210, 255, 0.62), rgba(47, 108, 236, 0.38) 55%, rgba(24, 64, 160, 0.4));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 18px 36px -12px rgba(59, 130, 246, 0.98);
+}
+
+.btn:hover::after {
+  opacity: 1;
+  animation: btnShine 0.75s var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+@keyframes btnShine {
+  from { left: -55%; }
+  to { left: 130%; }
 }
 
 .chosen-plan,
@@ -762,8 +847,13 @@ button:focus-visible {
     scroll-behavior: auto;
   }
 
-  .btn-google {
+  .btn,
+  .btn::after,
+  .btn-google,
+  .btn-google::after {
     transition: none !important;
+    animation: none !important;
+    transform: none !important;
   }
 }
 
@@ -774,5 +864,15 @@ button:focus-visible {
 
   .brand-globe {
     display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .panel {
+    padding-bottom: 6.25rem;
+  }
+
+  .switch {
+    padding-right: 3.5rem;
   }
 }

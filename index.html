@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Fundora — Trade with Institutional Discipline</title>
   <meta name="description" content="Fundora offers classical prop trading challenges. Choose 1-Step or 2-Step evaluations, select your account size, and get funded." />
   <link rel="icon" href="images/logo-fundora.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=40" />
-  <link rel="stylesheet" href="css/support-widget.css?v=11" />
+  <link rel="stylesheet" href="css/styles.css?v=51" />
+  <link rel="stylesheet" href="css/support-widget.css?v=13" />
 </head>
 <body>
   <div class="load-curtain" id="loadCurtain" aria-hidden="true">
@@ -23,29 +23,43 @@
   <header class="site-header" id="top">
     <nav class="navbar" aria-label="Primary">
       <a class="brand" href="#top">
-        <img class="brand-mark" src="images/logo-fundora.jpg" alt="" width="40" height="40" />
+        <img class="brand-mark" src="images/logo-fundora.jpg" alt="" width="31" height="31" />
         <span class="brand-text">Fundora</span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <ul class="nav-links">
+        <li class="nav-pill" aria-hidden="true"></li>
+        <li><a href="#challenges">Challenges</a></li>
+        <li><a href="#features">Why Fundora</a></li>
+        <li><a href="#rewards">Rewards</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
 
-      <div class="nav-drawer" id="navDrawer">
-        <ul class="nav-links">
-          <li><a href="#challenges">Challenges</a></li>
-          <li><a href="#features">Why Fundora</a></li>
-          <li><a href="#rewards">Rewards</a></li>
-          <li><a href="#how">How it works</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="support.html">Support</a></li>
-        </ul>
-        <div class="nav-actions">
-          <a class="btn btn-ghost" href="login.html">Login</a>
-          <a class="btn btn-solid" href="register.html">Start Challenge</a>
-        </div>
+      <div class="nav-actions">
+        <a class="nav-login" href="login.html">Login</a>
+        <a class="nav-cta" href="register.html">Start Challenge<span class="nav-cta-dot" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg></span></a>
       </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
     </nav>
+
+    <div class="nav-scrim" id="navScrim" hidden></div>
+    <div class="nav-sheet" id="navDrawer" hidden>
+      <a href="#challenges">Challenges</a>
+      <a href="#features">Why Fundora</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a>
+      <div class="nav-sheet-actions">
+        <a class="nav-sheet-login" href="login.html">Login<span class="nav-cta-dot" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg></span></a>
+        <a class="nav-cta" href="register.html">Start Challenge<span class="nav-cta-dot" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg></span></a>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -654,7 +668,7 @@
   </footer>
 
   <script src="js/globe.js?v=5"></script>
-  <script src="js/main.js?v=13"></script>
+  <script src="js/main.js?v=15"></script>
   <script src="js/support-widget.js?v=10"></script>
 </body>
 </html>

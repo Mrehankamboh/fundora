@@ -231,20 +231,51 @@ img {
 }
 
 .btn-logout {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 100%;
   min-height: 42px;
-  border-radius: var(--btn-radius);
-  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  border: 1px solid rgba(158, 198, 255, 0.4);
   color: var(--muted);
   font-weight: 600;
   font-size: 0.88rem;
-  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  background: linear-gradient(180deg, rgba(120, 170, 255, 0.16), rgba(12, 28, 64, 0.28));
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(230, 240, 255, 0.28);
+  transition: transform 0.28s var(--ease), color 0.28s var(--ease), border-color 0.28s var(--ease), background 0.28s var(--ease);
+}
+
+.btn-logout::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 46%;
+  height: 160%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
 }
 
 .btn-logout:hover {
   color: var(--text);
-  border-color: rgba(248, 113, 113, 0.45);
-  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.5);
+  background: linear-gradient(180deg, rgba(248, 113, 113, 0.2), rgba(80, 20, 28, 0.28));
+  transform: translateY(-2px);
+}
+
+.btn-logout:hover::after {
+  opacity: 1;
+  animation: btnShine 0.75s var(--ease);
+}
+
+.btn-logout:active {
+  transform: translateY(1px) scale(0.97);
 }
 
 .sidebar-toggle {
@@ -252,12 +283,21 @@ img {
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  border: 1px solid var(--line-soft);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(158, 198, 255, 0.46);
+  background: linear-gradient(180deg, rgba(120, 170, 255, 0.2), rgba(12, 28, 64, 0.28));
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(230, 240, 255, 0.32);
   align-items: center;
   justify-content: center;
   gap: 5px;
   flex-direction: column;
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease);
+}
+
+.sidebar-toggle:hover {
+  transform: translateY(-2px);
+  border-color: rgba(198, 222, 255, 0.8);
 }
 
 .sidebar-toggle span {
@@ -516,42 +556,100 @@ button:focus-visible {
 }
 
 .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
   min-height: 44px;
-  padding: 0 1.15rem;
-  border-radius: var(--btn-radius);
+  padding: 0 1.25rem;
+  border-radius: 999px;
   font-weight: 600;
   font-size: 0.9rem;
   border: 1px solid transparent;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+  backdrop-filter: blur(18px) saturate(1.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.55);
+  transition:
+    transform 0.28s var(--ease),
+    background 0.28s var(--ease),
+    border-color 0.28s var(--ease),
+    color 0.28s var(--ease),
+    box-shadow 0.28s var(--ease);
+}
+
+.btn::before,
+.btn::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.btn::before {
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.06) 38%, transparent 62%);
+}
+
+.btn::after {
+  top: -30%;
+  left: -60%;
+  width: 46%;
+  height: 160%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-18deg);
+  opacity: 0;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-3px);
+}
+
+.btn:hover::after {
+  opacity: 1;
+  animation: btnShine 0.75s var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+@keyframes btnShine {
+  from { left: -55%; }
+  to { left: 130%; }
 }
 
 .btn-solid {
-  background: linear-gradient(180deg, #2f6cec, #2257d8);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 26px -8px rgba(37, 99, 235, 0.6);
+  border-color: rgba(198, 222, 255, 0.78);
+  background: linear-gradient(180deg, rgba(150, 196, 255, 0.5), rgba(37, 99, 235, 0.28) 55%, rgba(18, 52, 140, 0.34));
+  color: #f7fbff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -14px 22px rgba(18, 58, 150, 0.2),
+    0 14px 30px -14px rgba(37, 99, 235, 0.9);
 }
 
 .btn-solid:hover {
-  background: linear-gradient(180deg, #3d79f5, #2a61e4);
+  border-color: rgba(226, 238, 255, 0.95);
+  background: linear-gradient(180deg, rgba(176, 210, 255, 0.62), rgba(47, 108, 236, 0.38) 55%, rgba(24, 64, 160, 0.4));
+  color: #ffffff;
 }
 
 .btn-ghost {
-  border-color: var(--line-soft);
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(158, 198, 255, 0.52);
+  color: #eef5ff;
+  background: linear-gradient(180deg, rgba(120, 170, 255, 0.22), rgba(12, 28, 64, 0.28));
+  box-shadow:
+    inset 0 1px 0 rgba(230, 240, 255, 0.38),
+    0 12px 26px -16px rgba(37, 99, 235, 0.75);
 }
 
 .btn-ghost:hover {
-  border-color: rgba(126, 182, 255, 0.4);
-  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(198, 222, 255, 0.86);
+  background: linear-gradient(180deg, rgba(146, 190, 255, 0.36), rgba(28, 64, 140, 0.32));
+  color: #ffffff;
 }
 
 .btn-block {
@@ -1781,9 +1879,14 @@ html[data-kyc-device="phone"] #deskHandoff {
   }
 
   .btn,
+  .btn::after,
+  .btn-logout,
+  .btn-logout::after,
   .chip,
   .sidebar-nav a {
     transition: none !important;
+    animation: none !important;
+    transform: none !important;
   }
 }
 

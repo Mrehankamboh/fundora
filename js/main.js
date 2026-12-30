@@ -74,17 +74,52 @@
   /* Mobile nav */
   const toggle = document.getElementById("navToggle");
   const drawer = document.getElementById("navDrawer");
+  const scrim = document.getElementById("navScrim");
+  const setMenu = (open) => {
+    if (!toggle || !drawer) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    drawer.hidden = !open;
+    if (scrim) scrim.hidden = !open;
+  };
   if (toggle && drawer) {
     toggle.addEventListener("click", () => {
-      const open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!open));
-      drawer.classList.toggle("is-open", !open);
+      setMenu(toggle.getAttribute("aria-expanded") !== "true");
     });
     drawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        toggle.setAttribute("aria-expanded", "false");
-        drawer.classList.remove("is-open");
-      });
+      link.addEventListener("click", () => setMenu(false));
+    });
+    if (scrim) scrim.addEventListener("click", () => setMenu(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setMenu(false);
+    });
+  }
+
+  /* Sliding hover pill on desktop links */
+  const linkRow = document.querySelector(".nav-links");
+  const navPill = document.querySelector(".nav-pill");
+  const movePill = (link) => {
+    if (!linkRow || !navPill || !link) return;
+    const row = linkRow.getBoundingClientRect();
+    const box = link.getBoundingClientRect();
+    navPill.style.width = `${box.width}px`;
+    navPill.style.transform = `translateX(${box.left - row.left}px)`;
+    navPill.classList.add("is-on");
+    linkRow.querySelectorAll("a").forEach((item) => item.classList.toggle("is-hot", item === link));
+  };
+  const hidePill = () => {
+    if (!navPill || !linkRow) return;
+    navPill.classList.remove("is-on");
+    linkRow.querySelectorAll("a").forEach((item) => item.classList.remove("is-hot"));
+  };
+  if (linkRow && navPill) {
+    linkRow.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("mouseenter", () => movePill(link));
+      link.addEventListener("focus", () => movePill(link));
+    });
+    linkRow.addEventListener("mouseleave", hidePill);
+    linkRow.addEventListener("focusout", (e) => {
+      if (!linkRow.contains(e.relatedTarget)) hidePill();
     });
   }
 
@@ -304,7 +339,8 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const headerOffset = () => {
     const header = document.querySelector(".site-header");
-    return (header ? header.offsetHeight : 72) + 12;
+    if (!header) return 88;
+    return Math.round(header.getBoundingClientRect().bottom) + 12;
   };
 
   function smoothScrollTo(target) {
@@ -458,6 +494,7 @@
   const onScrollHeader = () => {
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 24);
+    if (toggle && window.innerWidth > 1100) setMenu(false);
     ticking = false;
   };
   onScrollHeader();
