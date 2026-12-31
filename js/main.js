@@ -390,6 +390,28 @@
     });
   }
 
+  /* Reward cards never stop: under the mouse they ease to a slower pace, then pick up again. */
+  const rewardRow = document.querySelector(".reward-run-row");
+  const rewardRun = rewardRow?.querySelector(".reward-run-track").getAnimations?.()[0];
+  if (rewardRun) {
+    let pace = 1;
+    let goal = 1;
+    let frame = 0;
+    const ease = () => {
+      pace += (goal - pace) * 0.1;
+      if (Math.abs(goal - pace) < 0.01) pace = goal;
+      rewardRun.updatePlaybackRate(pace);
+      frame = pace === goal ? 0 : requestAnimationFrame(ease);
+    };
+    const paceTo = (next) => (e) => {
+      if (e.pointerType !== "mouse") return;
+      goal = next;
+      if (!frame) frame = requestAnimationFrame(ease);
+    };
+    rewardRow.addEventListener("pointerenter", paceTo(0.3));
+    rewardRow.addEventListener("pointerleave", paceTo(1));
+  }
+
   /* Scroll reveal animations */
   const animNodes = document.querySelectorAll(
     ".fade-up, .fade-left, .fade-right, .scale-in, .section-head, .challenges-head, .faq-intro-copy, .stat, .platform, .proof-item"

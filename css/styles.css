@@ -2174,20 +2174,19 @@ summary:focus-visible {
   flex-direction: column;
 }
 
+/* The row runs edge to edge. The two groups are the same width, so moving by one group loops with no gap. */
 .reward-run-row {
+  --edge: clamp(1rem, 4vw, 4.5rem);
   overflow: hidden;
-  padding-left: max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.5rem));
-  mask-image: linear-gradient(90deg, #000 0%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.2), #000 var(--edge), #000 calc(100% - var(--edge)), rgba(0, 0, 0, 0.2));
 }
 
+/* The negative delay starts the row part-way through, with cards already on both sides. */
 .reward-run-track {
   display: flex;
   width: max-content;
-  animation: rewardRun 58s linear infinite;
-}
-
-.reward-run-row:hover .reward-run-track {
-  animation-play-state: paused;
+  animation: rewardRun 58s linear -56s infinite;
+  will-change: transform;
 }
 
 .reward-run-group {
@@ -2209,14 +2208,21 @@ summary:focus-visible {
   width: 356px;
   min-height: 196px;
   overflow: hidden;
-  border: 1px solid rgba(186, 210, 255, 0.14);
+  border: 1px solid rgba(166, 198, 255, 0.22);
   border-radius: 22px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%),
-    linear-gradient(165deg, #101c34 0%, #0a1324 58%, #08101c 100%);
+    radial-gradient(95% 120% at 100% 0%, rgba(63, 127, 242, 0.3), transparent 68%),
+    linear-gradient(165deg, #12213f 0%, #0b162b 58%, #091223 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 22px 40px -28px rgba(0, 4, 16, 0.95);
+  transition: border-color 0.25s;
+}
+
+@media (hover: hover) {
+  .reward-card:hover {
+    border-color: rgba(166, 204, 255, 0.62);
+  }
 }
 
 .reward-card-side {
@@ -3154,6 +3160,7 @@ summary:focus-visible {
 
   .reward-run-row {
     overflow-x: auto;
+    padding-left: 1rem;
     mask-image: none;
   }
 
@@ -3373,10 +3380,6 @@ summary:focus-visible {
     padding-bottom: 1.75rem;
   }
 
-  .reward-run-row {
-    padding-left: 1.25rem;
-  }
-
   .reward-card {
     grid-template-columns: 4.2rem minmax(0, 1fr);
     flex-basis: min(86vw, 318px);
@@ -3490,10 +3493,6 @@ summary:focus-visible {
   .section-inner {
     padding-left: 1rem;
     padding-right: 1rem;
-  }
-
-  .reward-run-row {
-    padding-left: 1rem;
   }
 
   .size-chips {
