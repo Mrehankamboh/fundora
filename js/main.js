@@ -371,9 +371,28 @@
     }
   }
 
+  /* Traders: a name or an arrow brings that card to the front of the stack. */
+  const deck = document.getElementById("deck");
+  if (deck) {
+    const cards = [...deck.querySelectorAll(".deck-card")];
+    let front = 0;
+    const bring = (index) => {
+      front = (index + cards.length) % cards.length;
+      cards.forEach((card, i) => {
+        const depth = (i - front + cards.length) % cards.length;
+        card.dataset.depth = String(depth);
+        card.querySelector(".deck-top").setAttribute("aria-expanded", String(depth === 0));
+      });
+    };
+    cards.forEach((card, i) => card.querySelector(".deck-top").addEventListener("click", () => bring(i)));
+    document.querySelectorAll("[data-deck-step]").forEach((btn) => {
+      btn.addEventListener("click", () => bring(front + Number(btn.dataset.deckStep)));
+    });
+  }
+
   /* Scroll reveal animations */
   const animNodes = document.querySelectorAll(
-    ".fade-up, .fade-left, .fade-right, .scale-in, .section-head, .challenges-head, .faq-intro-copy, .stat, .platform, .story, .proof-item"
+    ".fade-up, .fade-left, .fade-right, .scale-in, .section-head, .challenges-head, .faq-intro-copy, .stat, .platform, .proof-item"
   );
   animNodes.forEach((el) => {
     if (!el.classList.contains("fade-up") &&

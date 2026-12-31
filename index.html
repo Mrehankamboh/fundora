@@ -8,11 +8,17 @@
   <link rel="icon" href="images/logo-fundora.jpg" type="image/jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=60" />
-  <link rel="stylesheet" href="css/support-widget.css?v=13" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=65" />
+  <link rel="stylesheet" href="css/support-widget.css?v=14" />
 </head>
 <body>
+  <svg class="icon-defs" aria-hidden="true" focusable="false">
+    <symbol id="i-fx" viewBox="0 0 24 24"><path d="M4 8h14M14.5 4.5 18 8l-3.5 3.5M20 16H6M9.5 12.5 6 16l3.5 3.5" /></symbol>
+    <symbol id="i-gold" viewBox="0 0 24 24"><path d="M9.2 5h5.6l1.7 6h-9zM4.2 13h5.6l1.7 6h-9zM14.2 13h5.6l1.7 6h-9z" /></symbol>
+    <symbol id="i-index" viewBox="0 0 24 24"><path d="M4 17.5 9.5 12l3.5 3.5 7-8M15 7h5v5" /></symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" /></symbol>
+  </svg>
   <div class="load-curtain" id="loadCurtain" aria-hidden="true">
     <div class="curtain-inner">
       <img class="curtain-logo" src="images/logo-fundora.jpg" alt="Fundora" width="96" height="96" />
@@ -877,41 +883,60 @@
 
     <section class="stories" id="stories" aria-labelledby="stories-title">
       <div class="section-inner">
-        <header class="section-head stories-head">
+        <header class="stories-head">
           <p class="eyebrow">Traders</p>
           <h2 id="stories-title">What funded traders say</h2>
+          <div class="deck-nav">
+            <button type="button" data-deck-step="-1" aria-label="Previous trader"><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+            <button type="button" data-deck-step="1" aria-label="Next trader"><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+          </div>
         </header>
-        <div class="story-list">
-          <blockquote class="story fade-up">
-            <p>Rules were plain English. I passed the 2-Step on a $50K and had my first reward in under two weeks.</p>
-            <footer>
-              <span class="story-mark" aria-hidden="true">AK</span>
-              <div>
-                <strong>Amira K.</strong>
-                <span>FX swing · Dubai</span>
-              </div>
-            </footer>
-          </blockquote>
-          <blockquote class="story fade-up">
-            <p>No fake urgency. I waited for my setups, hit the target, and scaled. Fundora feels institutional.</p>
-            <footer>
-              <span class="story-mark" aria-hidden="true">JR</span>
-              <div>
-                <strong>James R.</strong>
-                <span>Indices · London</span>
-              </div>
-            </footer>
-          </blockquote>
-          <blockquote class="story fade-up">
-            <p>Payout tracking in the portal is excellent. I always know where my reward request stands.</p>
-            <footer>
-              <span class="story-mark" aria-hidden="true">SM</span>
-              <div>
-                <strong>Sofia M.</strong>
-                <span>Gold · Madrid</span>
-              </div>
-            </footer>
-          </blockquote>
+
+        <div class="deck fade-up" id="deck">
+          <article class="deck-card" data-depth="0">
+            <button class="deck-top" type="button" aria-expanded="true" aria-controls="deck-body-1">
+              <span class="deck-mark" aria-hidden="true">AK</span>
+              <span><b>Amira K.</b><small>Dubai</small></span>
+              <span class="deck-market">FX swing<svg class="icon" aria-hidden="true"><use href="#i-fx" /></svg></span>
+            </button>
+            <div class="deck-body" id="deck-body-1">
+              <blockquote>Rules were plain English. I passed the <span class="nowrap">2-Step</span> on a $50K and had my first reward in under two weeks.</blockquote>
+              <ul>
+                <li>Passed the 2-Step</li>
+                <li>$50K account</li>
+                <li>Reward in under two weeks</li>
+              </ul>
+            </div>
+          </article>
+          <article class="deck-card" data-depth="1">
+            <button class="deck-top" type="button" aria-expanded="false" aria-controls="deck-body-2">
+              <span class="deck-mark" aria-hidden="true">JR</span>
+              <span><b>James R.</b><small>London</small></span>
+              <span class="deck-market">Indices<svg class="icon" aria-hidden="true"><use href="#i-index" /></svg></span>
+            </button>
+            <div class="deck-body" id="deck-body-2">
+              <blockquote>No fake urgency. I waited for my setups, hit the target, and scaled. Fundora feels institutional.</blockquote>
+              <ul>
+                <li>Waited for the setups</li>
+                <li>Hit the target</li>
+                <li>Scaled</li>
+              </ul>
+            </div>
+          </article>
+          <article class="deck-card" data-depth="2">
+            <button class="deck-top" type="button" aria-expanded="false" aria-controls="deck-body-3">
+              <span class="deck-mark" aria-hidden="true">SM</span>
+              <span><b>Sofia M.</b><small>Madrid</small></span>
+              <span class="deck-market">Gold<svg class="icon" aria-hidden="true"><use href="#i-gold" /></svg></span>
+            </button>
+            <div class="deck-body" id="deck-body-3">
+              <blockquote>Payout tracking in the portal is excellent. I always know where my reward request stands.</blockquote>
+              <ul>
+                <li>Reward requested</li>
+                <li>Tracked in the portal</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -992,74 +1017,65 @@
         </div>
       </div>
     </section>
-
-    <section class="final-cta" aria-labelledby="cta-title">
-      <div class="section-inner">
-        <div class="final-cta-inner fade-up">
-          <div class="cta-orb" aria-hidden="true">
-            <div class="cta-globe fundora-globe" data-size="736" data-cap="736" data-dpr="1.25" data-phi="4.45" data-theta="0.28" data-sway="1.25" data-glow="0.5">
-              <canvas></canvas>
-            </div>
-          </div>
-          <p class="eyebrow">Begin</p>
-          <h2 id="cta-title">Ready to trade with Fundora?</h2>
-          <p class="section-sub">Pick a challenge, prove your edge, and earn on funded capital.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-solid btn-lg" href="#challenges">Start Challenge</a>
-            <a class="btn btn-ghost btn-lg" href="#faq">Read FAQ</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <a class="brand" href="#top">
-          <img class="brand-mark" src="images/logo-fundora.jpg" alt="" width="40" height="40" />
-          <span class="brand-text">Fundora</span>
-        </a>
-        <p>Institutional-grade evaluation for traders who value clarity, capital, and composure.</p>
+    <div class="footer-shell">
+      <section class="footer-cta" aria-labelledby="cta-title">
+        <div class="cta-orb" aria-hidden="true">
+          <div class="cta-globe fundora-globe" data-size="864" data-cap="864" data-dpr="1.25" data-phi="4.45" data-theta="0.28" data-sway="1.25" data-glow="0.5">
+            <canvas></canvas>
+          </div>
+        </div>
+        <div class="footer-cta-copy">
+          <p class="cta-tag"><b>Begin</b><span>1-Step or 2-Step</span></p>
+          <h2 id="cta-title">Ready to trade with Fundora?</h2>
+          <p class="section-sub">Pick a challenge, prove your edge, and earn on funded capital.</p>
+          <div class="footer-cta-actions">
+            <a class="btn btn-solid btn-lg" href="#challenges">Start Challenge</a>
+            <a class="btn btn-ghost btn-lg" href="#faq">Read FAQ<svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="images/logo-fundora.jpg" alt="" width="40" height="40" />
+            <span class="brand-text">Fundora</span>
+          </a>
+          <p>Institutional-grade evaluation for traders who value clarity, capital, and composure.</p>
+        </div>
+        <div class="footer-cols">
+          <div>
+            <h3>Challenges</h3>
+            <a href="#challenges" data-pick-type="1-step">1-Step</a>
+            <a href="#challenges" data-pick-type="2-step">2-Step</a>
+          </div>
+          <div>
+            <h3>Company</h3>
+            <a href="#features">Why Fundora</a>
+            <a href="#how">How it works</a>
+            <a href="#stories">Traders</a>
+          </div>
+          <div>
+            <h3>Legal</h3>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+            <a href="#">Risk disclosure</a>
+          </div>
+        </div>
       </div>
-      <div class="footer-cols">
-        <div>
-          <h4>Challenges</h4>
-          <a href="#challenges">1-Step</a>
-          <a href="#challenges">2-Step</a>
-          <a href="#challenges">Pricing</a>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <a href="#features">Why Fundora</a>
-          <a href="#how">How it works</a>
-          <a href="#stories">Traders</a>
-          <a href="#faq">FAQ</a>
-        </div>
-        <div>
-          <h4>Legal</h4>
-          <a href="#">Terms</a>
-          <a href="#">Privacy</a>
-          <a href="#">Risk disclosure</a>
-        </div>
-        <div>
-          <h4>Connect</h4>
-          <a href="#">X / Twitter</a>
-          <a href="#">LinkedIn</a>
-          <a href="#">Discord</a>
-          <a href="support.html">Support chat</a>
-          <a href="mailto:support@fundora.com">support@fundora.com</a>
-        </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Fundora. All rights reserved.</p>
+        <p class="disclaimer">Trading involves risk. Past performance is not indicative of future results.</p>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; <span id="year"></span> Fundora. All rights reserved.</p>
-      <p class="disclaimer">Trading involves risk. Past performance is not indicative of future results.</p>
     </div>
   </footer>
 
   <script src="js/globe.js?v=6"></script>
-  <script src="js/main.js?v=15"></script>
+  <script src="js/main.js?v=17"></script>
   <script src="js/support-widget.js?v=10"></script>
 </body>
 </html>

@@ -7,8 +7,8 @@
   --blue: #3b82f6;
   --blue-soft: #7eb6ff;
   --line: rgba(148, 180, 255, 0.24);
-  --font-d: "Cormorant Garamond", Georgia, serif;
-  --font-u: "DM Sans", system-ui, sans-serif;
+  --font-d: "Geist", system-ui, sans-serif;
+  --font-u: "Geist", system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -26,7 +26,6 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-u);
-  font-variant-numeric: lining-nums;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -87,7 +86,8 @@ a {
   gap: 0.65rem;
   width: fit-content;
   font-family: var(--font-d);
-  font-size: 1.45rem;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
   font-weight: 600;
 }
 
@@ -199,10 +199,10 @@ a {
   margin: 0;
   max-width: 13ch;
   font-family: var(--font-d);
-  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  font-size: clamp(2.05rem, 3.77vw, 3.69rem);
   font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.026em;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
   color: #fff;
 }
 
@@ -242,9 +242,9 @@ a {
 
 .glass h2 {
   font-family: var(--font-d);
-  font-size: 2.6rem;
+  font-size: 2.13rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   line-height: 1.1;
   margin: 0 0 0.4rem;
 }
@@ -809,7 +809,7 @@ button:focus-visible {
 
   .brand-headline {
     max-width: none;
-    font-size: clamp(2rem, 8vw, 4rem);
+    font-size: clamp(1.64rem, 6.56vw, 3.28rem);
   }
 
   .panel {
@@ -833,7 +833,7 @@ button:focus-visible {
   }
 
   .glass h2 {
-    font-size: 1.85rem;
+    font-size: 1.55rem;
   }
 
   .btn,

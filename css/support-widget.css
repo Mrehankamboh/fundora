@@ -7,7 +7,7 @@
   --fw-blue-soft: #7eb6ff;
   --fw-grad: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
   --fw-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: "Geist", system-ui, sans-serif;
 }
 
 /* Closed: only icon, bottom-right */
