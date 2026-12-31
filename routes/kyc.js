@@ -5,8 +5,9 @@ const { readBody, parseMultipart } = require("../lib/multipart");
 const { validatePersonal, validateLocation, validateFiles, mapApplication } = require("../lib/kyc");
 
 async function latestApplication(sql, userId) {
+  // The birth date is read as text. As a date object it reached the form empty.
   const rows = await sql`
-    SELECT id, status, full_name, date_of_birth, country, address, city, postal_code,
+    SELECT id, status, full_name, date_of_birth::text AS date_of_birth, country, address, city, postal_code,
            document_type, rejection_reason, submitted_at, reviewed_at
     FROM kyc_applications
     WHERE user_id = ${userId}
